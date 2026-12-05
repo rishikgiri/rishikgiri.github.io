@@ -17,17 +17,30 @@ export type SocialLink = {
   handle: string;
 };
 
+export type IconName =
+  | "cart" | "zap" | "plug" | "sparkles" | "code" | "layers" | "server"
+  | "database" | "bot" | "target" | "eye" | "gauge" | "rocket" | "award";
+
 export type FocusArea = {
   title: string;
-  /** File-name style label shown on the card, e.g. "commerce.php" */
-  file: string;
+  /** Icon shown on the card */
+  icon: IconName;
+  description: string;
+  /** Short bullet points shown under the description */
+  points: string[];
+};
+
+export type Principle = {
+  title: string;
+  icon: IconName;
   description: string;
 };
 
 export type SkillGroup = {
-  /** Key shown in the JSON-style card header, e.g. "commerce" */
+  /** Unique id, e.g. "commerce" */
   key: string;
   title: string;
+  icon: IconName;
   items: string[];
 };
 
@@ -88,6 +101,8 @@ export const person = {
   role: "Tech Lead",
   /** One-line focus shown in the hero */
   focus: "Adobe Commerce · EDS storefronts · App Builder · AI",
+  /** Big headline in the home page hero */
+  headline: "I build fast, scalable commerce platforms that teams can trust.",
   /** Short line used in meta descriptions and the OG image */
   tagline:
     "Tech Lead working on Adobe Commerce, headless storefronts with Edge Delivery Services, App Builder integrations and AI.",
@@ -137,27 +152,56 @@ export const contact = {
 export const focusAreas: FocusArea[] = [
   {
     title: "Adobe Commerce",
-    file: "commerce.php",
+    icon: "cart",
     description:
       "Building and extending Adobe Commerce / Magento 2 stores: custom modules, integrations and platform architecture.",
+    points: ["Custom modules & extensions", "Solution architecture", "Performance with Redis, Varnish & OpenSearch", "Hyvä & PWA Studio front ends"],
   },
   {
     title: "Headless storefronts with EDS",
-    file: "storefront.js",
+    icon: "zap",
     description:
       "Fast, composable storefronts on Adobe Edge Delivery Services, using drop-in commerce blocks on top of Adobe Commerce.",
+    points: ["Commerce drop-in blocks", "Core Web Vitals first", "SEO-friendly, composable front ends"],
   },
   {
     title: "App Builder integrations",
-    file: "integrations.ts",
+    icon: "plug",
     description:
       "Out-of-process extensions and integrations with Adobe App Builder that connect Adobe Commerce to the other systems a business runs on.",
+    points: ["Adobe I/O Events", "REST & GraphQL APIs", "Serverless actions", "Admin UI extensions"],
   },
   {
     title: "AI",
-    file: "ai.md",
+    icon: "sparkles",
     description:
       "Applying AI where it helps: developer productivity, content and catalog workflows, and smarter commerce experiences.",
+    points: ["AI-assisted development & review", "Catalog & content automation", "Practical adoption over hype"],
+  },
+];
+
+// ─── How I work (home + about) ───────────────────────────────────────────────
+
+export const principles: Principle[] = [
+  {
+    title: "Architecture first",
+    icon: "layers",
+    description: "The right extension point beats the quickest hack. Systems should be easy to understand and extend.",
+  },
+  {
+    title: "Review as mentoring",
+    icon: "eye",
+    description: "Code review is where teams level up — clear feedback, shared standards, fewer surprises in production.",
+  },
+  {
+    title: "Performance is a feature",
+    icon: "gauge",
+    description: "Fast storefronts convert better. Speed and Core Web Vitals are requirements, not afterthoughts.",
+  },
+  {
+    title: "Ship, measure, improve",
+    icon: "rocket",
+    description: "Small, safe, frequent releases with feedback loops, instead of risky big-bang launches.",
   },
 ];
 
@@ -166,29 +210,39 @@ export const focusAreas: FocusArea[] = [
 export const skillGroups: SkillGroup[] = [
   {
     key: "commerce",
-    title: "Commerce",
-    items: ["Adobe Commerce", "Magento 2", "Adobe App Builder", "Edge Delivery Services (EDS) Storefront"],
+    title: "Commerce & platforms",
+    icon: "cart",
+    items: ["Adobe Commerce", "Magento 2", "Adobe App Builder", "Edge Delivery Services (EDS)", "WordPress"],
   },
   {
     key: "languages",
-    title: "Languages",
-    items: ["JavaScript", "PHP", "SQL"],
+    title: "Languages & frameworks",
+    icon: "code",
+    items: ["PHP", "JavaScript", "SQL", "Node.js", "jQuery"],
   },
   {
-    key: "frameworks",
-    title: "Frameworks & platforms",
-    items: ["Node.js", "jQuery", "WordPress"],
+    key: "frontend",
+    title: "Front end & APIs",
+    icon: "layers",
+    items: ["React", "Hyvä Themes", "PWA Studio", "GraphQL", "REST APIs"],
+  },
+  {
+    key: "infra",
+    title: "Infrastructure & performance",
+    icon: "server",
+    items: ["Docker", "AWS", "Redis", "Varnish", "OpenSearch", "Elasticsearch", "RabbitMQ", "Adobe I/O Events"],
   },
   {
     key: "data_tools",
     title: "Data & tools",
+    icon: "database",
     items: ["MySQL", "Git", "GitHub"],
   },
   {
     key: "ai",
-    title: "AI",
-    // TODO: optional — list specific AI tools / models / frameworks you use.
-    items: ["AI"],
+    title: "AI tools",
+    icon: "bot",
+    items: ["Claude", "ChatGPT", "GitHub Copilot", "Cursor"],
   },
 ];
 

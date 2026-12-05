@@ -1,24 +1,29 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 
-export const metadata: Metadata = { title: "404 — Not found", robots: { index: false } };
+export const metadata: Metadata = { title: "404 — Page not found", robots: { index: false } };
 
 export default function NotFound() {
   return (
-    <Container className="py-20">
-      <div className="mx-auto max-w-2xl overflow-hidden rounded-lg border border-border bg-surface">
-        <div className="border-b border-border bg-surface-2/60 px-4 py-2 font-mono text-xs text-muted">bash</div>
-        <div className="p-6 font-mono text-sm">
-          <p>
-            <span className="text-accent">➜</span> <span className="text-accent-2">~</span> cd ./this-page
-          </p>
-          <h1 className="mt-3 text-base font-normal text-danger">bash: cd: this-page: No such file or directory (404)</h1>
-          <div className="mt-6">
-            <Button href="/">cd ~</Button>
-          </div>
+    <div className="relative overflow-hidden">
+      <div aria-hidden="true" className="glow pointer-events-none absolute inset-0" />
+      <Container className="relative py-24 text-center sm:py-32">
+        <p className="text-gradient font-mono text-7xl font-extrabold sm:text-8xl">404</p>
+        <h1 className="mt-6 text-3xl font-bold tracking-tight sm:text-4xl">This page doesn&apos;t exist</h1>
+        <p className="mx-auto mt-4 max-w-md text-lg text-muted">
+          The link may be broken or the page may have moved. Let&apos;s get you back on track.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Button href="/">
+            <Icon name="arrow-right" className="size-4 rotate-180" /> Back to home
+          </Button>
+          <Button href="/contact/" variant="secondary">
+            Contact me
+          </Button>
         </div>
-      </div>
-    </Container>
+      </Container>
+    </div>
   );
 }

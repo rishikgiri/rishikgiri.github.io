@@ -1,24 +1,23 @@
 import { certifications } from "@/data/profile";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Icon } from "@/components/ui/Icon";
 
 export function Certification() {
   const certs = certifications.filter((c) => c.name.trim());
   if (certs.length === 0) return null;
   return (
-    <section id="certification" aria-labelledby="certification-title" className="scroll-mt-20 py-12">
-      <SectionHeading id="certification-title" comment="certification" title="Certification" />
-      <ul className="grid gap-4 sm:grid-cols-2">
+    <section id="certification" aria-labelledby="certification-title" className="scroll-mt-20 pt-14">
+      <h2 id="certification-title" className="text-2xl font-bold tracking-tight">
+        Certification
+      </h2>
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
         {certs.map((c) => (
-          <li
-            key={c.name}
-            className="flex items-start gap-4 rounded-lg border border-border bg-surface p-5 transition-colors hover:border-accent/60"
-          >
-            <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-md border border-accent/40 bg-accent/10 font-mono text-accent">
-              ✓
+          <li key={c.name} className="card card-hover flex items-start gap-4 p-5">
+            <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#eb1000]/10 text-[#eb1000] ring-1 ring-[#eb1000]/20 dark:text-[#ff6b5b]">
+              <Icon name="award" className="size-6" />
             </span>
             <div>
               <h3 className="font-semibold">{c.name}</h3>
-              <p className="mt-1 font-mono text-xs text-muted">
+              <p className="mt-1 text-sm text-muted">
                 {c.issuer}
                 {c.year && ` · ${c.year}`}
               </p>
@@ -27,9 +26,10 @@ export function Certification() {
                   href={c.credentialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-block font-mono text-sm text-accent-2 underline-offset-4 hover:underline"
+                  className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent underline-offset-4 hover:underline"
                 >
-                  Verify credential ↗<span className="sr-only"> (opens in a new tab)</span>
+                  Verify credential <Icon name="arrow-up-right" className="size-3.5" />
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               )}
             </div>

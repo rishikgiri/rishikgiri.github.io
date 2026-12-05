@@ -42,7 +42,7 @@ export function CommandPalette() {
       id: `page-${n.href}`,
       group: "Go to",
       label: n.label,
-      hint: n.file,
+      hint: n.href,
       run: go(n.href),
     }));
     list.push({ id: "sec-what", group: "Section", label: "What I do", hint: "home › #what-i-do", keywords: "services focus", run: go("/#what-i-do") });

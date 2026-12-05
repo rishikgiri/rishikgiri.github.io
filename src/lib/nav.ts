@@ -2,21 +2,15 @@ import { hasProjects } from "@/data/profile";
 
 export type NavItem = {
   href: string;
-  /** Editor-tab style file name */
-  file: string;
-  /** Plain-language label (used for aria and the command palette) */
   label: string;
-  /** Short language badge shown before the file name */
-  badge: string;
-  badgeClass: string;
 };
 
 const all: (NavItem & { show: boolean })[] = [
-  { href: "/", file: "home.tsx", label: "Home", badge: "TSX", badgeClass: "text-accent-2", show: true },
-  { href: "/about/", file: "about.ts", label: "About", badge: "TS", badgeClass: "text-accent-2", show: true },
-  { href: "/skills/", file: "skills.json", label: "Skills", badge: "{}", badgeClass: "text-warn", show: true },
-  { href: "/projects/", file: "projects.md", label: "Projects", badge: "MD", badgeClass: "text-muted", show: hasProjects },
-  { href: "/contact/", file: "contact.sh", label: "Contact", badge: "$_", badgeClass: "text-accent", show: true },
+  { href: "/", label: "Home", show: true },
+  { href: "/about/", label: "About", show: true },
+  { href: "/skills/", label: "Skills", show: true },
+  { href: "/projects/", label: "Projects", show: hasProjects },
+  { href: "/contact/", label: "Contact", show: true },
 ];
 
 export const navItems: NavItem[] = all.filter((i) => i.show);

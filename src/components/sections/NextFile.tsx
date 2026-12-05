@@ -1,20 +1,21 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
+import { Icon } from "@/components/ui/Icon";
 
-/** "Open next file" call-to-action at the bottom of a page. */
-export function NextFile({ href, file, label }: { href: string; file: string; label: string }) {
+/** "Next page" link at the bottom of an inner page. */
+export function NextFile({ href, label }: { href: string; label: string }) {
   return (
-    <Container className="pt-8">
+    <Container className="pt-4">
       <Link
         href={href}
-        className="group flex items-center justify-between rounded-lg border border-dashed border-border px-5 py-4 font-mono text-sm text-muted transition-colors hover:border-accent hover:text-text"
+        className="card card-hover group flex items-center justify-between px-6 py-5"
       >
         <span>
-          <span className="text-accent">$</span> open {file}
-          <span className="sr-only"> — {label}</span>
+          <span className="block text-xs font-medium uppercase tracking-wider text-muted">Next</span>
+          <span className="mt-1 block text-lg font-semibold">{label}</span>
         </span>
-        <span aria-hidden="true" className="transition-transform motion-safe:group-hover:translate-x-1">
-          →
+        <span className="grid size-10 place-items-center rounded-full bg-accent/10 text-accent transition-transform motion-safe:group-hover:translate-x-1">
+          <Icon name="arrow-right" className="size-5" />
         </span>
       </Link>
     </Container>
