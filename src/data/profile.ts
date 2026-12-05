@@ -87,7 +87,7 @@ export type Certification = {
 
 export const site = {
   /** Change this if you move to a custom domain. No trailing slash. */
-  url: "https://rishikgiri.github.io",
+  url: "https://rishikeshkumar.com",
   /** Used for <html lang> and Open Graph locale */
   locale: "en_US",
 };
