@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# rishikgiri.github.io
 
-## Getting Started
+Personal portfolio for Rishikesh Giri. It's built with Next.js 16 (App Router), Tailwind CSS 4 and Framer Motion, and exported as a fully static site for GitHub Pages.
 
-First, run the development server:
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run lint
+npm run build    # static export → ./out
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To preview the production build locally, run `npm run build` then `npm start` (serves `out/` on http://localhost:3000). `next start` does not work with a static export.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All text on the site lives in **[`src/data/profile.ts`](src/data/profile.ts)**. Search that file for `TODO` to find what's still missing.
 
-## Learn More
+- An empty string or empty array **hides** the related section, so nothing unfinished is ever shown to visitors.
+- Adding entries to `projects` turns on the Projects page, its nav tab, the home page "Featured projects" section and the "View Projects" button. Set `featured: true` on up to 3 projects.
+- Adding entries to `experience` shows the timeline on the About page.
+- Setting `contact.email` adds email links across the site.
+- Put any avatar or résumé PDF in `public/` and reference it as `/avatar.jpg` or `/resume.pdf`.
 
-To learn more about Next.js, take a look at the following resources:
+## Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  app/          routes (/, /about, /skills, /projects, /contact), OG image, sitemap, robots
+  components/   layout (header, editor tabs, footer), hero, sections, ui primitives, ⌘K palette
+  data/         profile.ts — site content
+  lib/          nav, SEO helpers, theme + palette helpers
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy (GitHub Pages)
 
-## Deploy on Vercel
+`.github/workflows/deploy.yml` lints, builds and publishes `out/` on every push to `main`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push this repo to GitHub as **`rishikgiri.github.io`**. A user site is served from the domain root, so no `basePath` is needed.
+2. In the repo, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+3. Push to `main`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+If you use a different repo name (served at `/<repo>/`), set `basePath: "/<repo>"` in `next.config.ts` and update `site.url` in `profile.ts`. For a custom domain, add `public/CNAME` and update `site.url`.
